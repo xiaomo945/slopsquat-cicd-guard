@@ -1,0 +1,73 @@
+{
+  "name": "slopsquat-cicd-guard",
+  "displayName": "SlopSquat & CI/CD Guard (Offline Ed25519)",
+  "description": "Real-time IDE scanner for package.json, requirements.txt & GitHub Actions YAML: highlights unpinned wildcards, GPL/AGPL risks, mutable @v4 actions & pull_request_target injections; Pro verifies npm/PyPI/OSV CVEs.",
+  "version": "1.0.0",
+  "publisher": "flyinghippo",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/xiaomo945/slopsquat-cicd-guard.git"
+  },
+  "homepage": "https://tryouraitools.com/tools/vibecheck-rls-claude-audit/",
+  "icon": "media/icon.png",
+  "engines": {
+    "vscode": "^1.85.0"
+  },
+  "categories": [
+    "Linters",
+    "Testing",
+    "Other"
+  ],
+  "keywords": [
+    "npm security",
+    "pypi audit",
+    "github actions security",
+    "slopsquatting guard",
+    "spdx license linter"
+  ],
+  "activationEvents": [
+    "onStartupFinished"
+  ],
+  "main": "./src/extension.js",
+  "scripts": {
+    "test": "node --test tests/test_extension.mjs"
+  },
+  "contributes": {
+    "viewsContainers": {
+      "activitybar": [
+        {
+          "id": "slopsquat-cicd-guard",
+          "title": "SlopSquat & CI/CD Guard",
+          "icon": "media/sidebar-icon.svg"
+        }
+      ]
+    },
+    "views": {
+      "slopsquat-cicd-guard": [
+        {
+          "id": "slopsquatGuardView",
+          "name": "Supply-Chain & CI/CD Audit"
+        }
+      ]
+    },
+    "commands": [
+      {
+        "command": "slopsquatGuard.scanWorkspace",
+        "title": "SlopSquat Guard: Scan Open Files (Free Static Lint)"
+      },
+      {
+        "command": "slopsquatGuard.runProAudit",
+        "title": "SlopSquat Pro: Audit npm/PyPI Phantom Packages, OSV CVEs & Export PR Checklist"
+      },
+      {
+        "command": "slopsquatGuard.activateLicense",
+        "title": "SlopSquat Guard: Activate Offline License Key (VB1 / BP1)"
+      },
+      {
+        "command": "slopsquatGuard.clearLicense",
+        "title": "SlopSquat Guard: Clear Saved License Key"
+      }
+    ]
+  }
+}
